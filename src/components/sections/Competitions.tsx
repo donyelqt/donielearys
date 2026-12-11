@@ -181,31 +181,48 @@ export default function Competitions() {
     return "bg-[hsl(0_68%_44%)] border-white/30 hover:border-white/50 text-white shadow-[0_0_30px_-8px_rgba(190,30,45,0.35)] hover:shadow-[0_0_40px_-8px_rgba(190,30,45,0.45)] dark:bg-red-900/30 dark:border-red-600/50 dark:hover:border-red-500/70 dark:text-foreground dark:shadow-[0_0_30px_-8px_rgba(220,38,38,0.15)] dark:hover:shadow-[0_0_40px_-8px_rgba(220,38,38,0.25)]"
   }
 
-  const renderCardContent = (comp: CompetitionEntry, compact: boolean) => (
+  /* The open card is a modal surface, not a grid card. The card fill is
+     deliberately thin so the page shows through; at modal size over a dimmed
+     backdrop that same fill leaves body copy fighting the blurred page. Keep
+     the glass material but raise it to 95% density, then restore text contrast
+     on top. */
+  const getModalSurface = (comp: CompetitionEntry) => {
+    if (!comp.highlight) {
+      return "bg-background/95 border-foreground/15 dark:border-white/15"
+    }
+    if (comp.highlightColor === "purple") {
+      return "bg-violet-700 border-white/40 text-white dark:bg-violet-950/95 dark:border-violet-500/60 dark:text-foreground"
+    }
+    return "bg-[hsl(0_68%_44%)] border-white/40 text-white dark:bg-red-950/95 dark:border-red-500/60 dark:text-foreground"
+  }
+
+  const renderCardContent = (comp: CompetitionEntry, compact: boolean, expanded = false) => (
     <>
-      {comp.highlight && (
-        <div className={`absolute -top-2 left-4 px-2 py-0.5 text-[8px] font-mono uppercase tracking-wider z-20 ${comp.highlightColor === "purple" ? "bg-white text-[hsl(265_50%_45%)] dark:bg-violet-600 dark:text-foreground" : "bg-white text-[hsl(0_68%_44%)] dark:bg-red-600 dark:text-foreground"}`}>
-          Featured
+      <div className={expanded && comp.highlight ? "mb-4 flex items-center justify-between gap-3" : "contents"}>
+        {comp.highlight && (
+          <div className={`px-2 py-0.5 text-[8px] font-mono uppercase tracking-wider z-20 ${expanded ? "" : "absolute -top-2 left-4"} ${comp.highlightColor === "purple" ? "bg-white text-[hsl(265_50%_45%)] dark:bg-violet-600 dark:text-foreground" : "bg-white text-[hsl(0_68%_44%)] dark:bg-red-600 dark:text-foreground"}`}>
+            Featured
+          </div>
+        )}
+        <div className={expanded && comp.highlight ? "z-10" : "absolute top-4 right-4 z-10"}>
+          <span className={`px-2 py-1 text-[8px] font-mono uppercase border rounded-sm ${expanded && !comp.highlight ? "bg-red-500/15 text-red-700 border-red-600/30 dark:bg-red-500/20 dark:text-red-300 dark:border-red-500/40" : comp.badgeColor}`}>
+            {comp.badge}
+          </span>
         </div>
-      )}
-      <div className="absolute top-4 right-4 z-10">
-        <span className={`px-2 py-1 text-[8px] font-mono uppercase border rounded-sm ${comp.badgeColor}`}>
-          {comp.badge}
-        </span>
       </div>
       <div className="flex items-start gap-4">
         <div className={`shrink-0 p-2 border ${comp.highlight ? (comp.highlightColor === "purple" ? "bg-white/15 border-white/30 dark:bg-violet-950/60 dark:border-violet-600/40" : "bg-white/15 border-white/30 dark:bg-red-950/60 dark:border-red-600/40") : "bg-foreground/5 border-foreground/10 dark:bg-white/5 dark:border-white/10"}`}>
           {comp.icon}
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className={`text-base font-bold tracking-tight mb-1 pr-20 md:pr-16 break-words ${comp.highlight ? "text-white dark:text-foreground" : "text-foreground"}`}>{comp.title}</h3>
-          <p className={`text-[10px] font-mono uppercase tracking-widest mb-3 break-words ${comp.highlight ? "text-white/70 dark:text-foreground/40" : "text-foreground/40"}`}>{comp.issuer}</p>
-          <p className={`text-xs leading-relaxed break-words ${comp.highlight ? "text-white/80 dark:text-foreground/60" : "text-foreground/60"} ${compact ? "line-clamp-3" : ""}`}>{comp.description}</p>
+          <h3 className={`text-base font-bold tracking-tight mb-1 break-words ${expanded && comp.highlight ? "" : "pr-20 md:pr-16"} ${comp.highlight ? "text-white dark:text-foreground" : "text-foreground"}`}>{comp.title}</h3>
+          <p className={`text-[10px] font-mono uppercase tracking-widest mb-3 break-words ${comp.highlight ? (expanded ? "text-white/95 dark:text-foreground/65" : "text-white/70 dark:text-foreground/40") : (expanded ? "text-foreground/65" : "text-foreground/40")}`}>{comp.issuer}</p>
+          <p className={`text-xs leading-relaxed break-words ${comp.highlight ? (expanded ? "text-white/95 dark:text-foreground/80" : "text-white/80 dark:text-foreground/60") : (expanded ? "text-foreground/75" : "text-foreground/60")} ${compact ? "line-clamp-3" : ""}`}>{comp.description}</p>
         </div>
       </div>
-      <div className={`mt-4 pt-4 border-t flex flex-wrap justify-between items-center gap-2 ${comp.highlight ? (comp.highlightColor === "purple" ? "border-white/25 dark:border-violet-600/30" : "border-white/25 dark:border-red-600/30") : "border-foreground/5"}`}>
-        <span className={`text-[10px] font-mono ${comp.highlight ? "text-white/60 dark:text-foreground/30" : "text-foreground/30"}`}>{comp.date}</span>
-        <span className={`text-[10px] font-mono ${comp.highlight ? (comp.highlightColor === "purple" ? "text-white/90 dark:text-violet-400/80" : "text-white/90 dark:text-red-400/80") : comp.noGold ? "text-red-400/60 dark:text-red-400/60" : "text-red-400/60 dark:text-red-400/60"}`}>{comp.achievement}</span>
+      <div className={`mt-4 pt-4 border-t flex flex-wrap justify-between items-center gap-2 ${comp.highlight ? (comp.highlightColor === "purple" ? "border-white/25 dark:border-violet-600/30" : "border-white/25 dark:border-red-600/30") : (expanded ? "border-foreground/10 dark:border-white/10" : "border-foreground/5")}`}>
+        <span className={`text-[10px] font-mono ${comp.highlight ? (expanded ? "text-white/95 dark:text-foreground/60" : "text-white/60 dark:text-foreground/30") : (expanded ? "text-foreground/65" : "text-foreground/30")}`}>{comp.date}</span>
+        <span className={`text-[10px] font-mono ${comp.highlight ? (expanded ? (comp.highlightColor === "purple" ? "text-violet-100 dark:text-violet-300" : "text-white dark:text-red-300") : (comp.highlightColor === "purple" ? "text-white/90 dark:text-violet-400/80" : "text-white/90 dark:text-red-400/80")) : (expanded ? "text-red-700 dark:text-red-400" : "text-red-400/60")}`}>{comp.achievement}</span>
       </div>
     </>
   )
@@ -266,11 +283,11 @@ export default function Competitions() {
             >
               <motion.article
                 ref={modalRef as React.RefObject<HTMLElement>}
-                className={`relative p-8 border rounded-sm shadow-[0_0_40px_-8px_rgba(0,0,0,0.5)] max-w-3xl w-full ${getCardClasses(competitions[expandedCard])}`}
+                className={`relative p-6 sm:p-8 border rounded-sm max-w-3xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain shadow-[0_24px_80px_-32px_rgba(0,0,0,0.6)] ${getModalSurface(competitions[expandedCard])}`}
                 onClick={(e) => e.stopPropagation()}
                 tabIndex={-1}
               >
-                {renderCardContent(competitions[expandedCard], false)}
+                {renderCardContent(competitions[expandedCard], false, true)}
               </motion.article>
             </motion.div>
           </>
