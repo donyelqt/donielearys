@@ -69,10 +69,10 @@ const competitions: CompetitionEntry[] = [
     noGold: true,
   },
   {
-    title: "DataCamp",
+    title: "DataCamp Scholar",
     issuer: "DataCamp",
     date: "Jan 2025",
-    description: "Awarded the Data Science & Engineering Scholar credential by DataCamp in recognition of completed data science and engineering training.",
+    description: "Earned the Data Science & Engineering Scholar credential by DataCamp to deepen data and AI skills.",
     icon: <BadgeCheck className="h-5 w-5 text-red-400 dark:text-red-400" />,
     badge: "Scholar",
     badgeColor: "bg-red-500/20 text-red-400 border-red-500/30 dark:bg-red-500/20 dark:text-red-400 dark:border-red-500/30",
@@ -238,9 +238,7 @@ export default function Competitions() {
         </div>
         <div className="flex-1 min-w-0">
           <h3 className={`text-base font-bold tracking-tight mb-1 break-words ${expanded && comp.highlight ? "" : "pr-20 md:pr-16"} ${comp.highlight ? "text-white dark:text-foreground" : "text-foreground"}`}>{comp.title}</h3>
-          {comp.issuer !== comp.title && (
-            <p className={`text-[10px] font-mono uppercase tracking-widest mb-3 break-words ${comp.highlight ? (expanded ? "text-white/95 dark:text-foreground/65" : "text-white/70 dark:text-foreground/40") : (expanded ? "text-foreground/65" : "text-foreground/40")}`}>{comp.issuer}</p>
-          )}
+          <p className={`text-[10px] font-mono uppercase tracking-widest mb-3 break-words ${comp.highlight ? (expanded ? "text-white/95 dark:text-foreground/65" : "text-white/70 dark:text-foreground/40") : (expanded ? "text-foreground/65" : "text-foreground/40")}`}>{comp.issuer}</p>
           <p className={`text-xs leading-relaxed break-words ${comp.highlight ? (expanded ? "text-white/95 dark:text-foreground/80" : "text-white/80 dark:text-foreground/60") : (expanded ? "text-foreground/75" : "text-foreground/60")} ${compact ? "line-clamp-3" : ""}`}>{comp.description}</p>
         </div>
       </div>
