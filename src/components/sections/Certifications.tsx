@@ -26,10 +26,6 @@ interface Certification {
   badgeWidth?: number
 }
 
-/* Single source of truth — add future certs here. No lorem, no scramble.
-   featured:true renders the editorial hero block; everything else renders
-   as a scannable Foundations ledger. `accent`/`accentFg` are the issuer's
-   verified brand colors (sampled from the official badge artwork, not invented). */
 const certifications: Certification[] = [
   {
     id: "sap-gen-ai-developer",
@@ -82,7 +78,7 @@ const certifications: Certification[] = [
       "Foundational AI literacy — prompting essentials, responsible AI, and applying generative AI at work. Introductory breadth, not a system-based build.",
     skills: ["Prompting", "Responsible AI", "Gen AI at Work"],
     badge: null as string | null,
-    verifyHref: "#", // replace with your Coursera share URL
+    verifyHref: "#",
   },
   {
     id: "gcp-essential-foundation",
@@ -97,7 +93,7 @@ const certifications: Certification[] = [
       "Core GCP building blocks — Compute Engine, Virtual Private Cloud, Cloud Storage, and IAM fundamentals for standing up secure cloud infrastructure.",
     skills: ["Compute Engine", "VPC", "Cloud Storage", "IAM"],
     badge: null as string | null,
-    verifyHref: "#", // replace with Google Cloud Skills Boost / Credly URL
+    verifyHref: "#",
   },
   {
     id: "gcp-essential-core-services",
@@ -178,8 +174,6 @@ export default function Certifications() {
         </p>
       </div>
 
-      {/* Featured credentials — editorial, not card-grid. One block per issuer,
-          each styled with that issuer's verified brand accent. */}
       <div className="max-w-7xl mx-auto space-y-8">
         {featuredCerts.map((cert) => {
           const accent = cert.accent ?? "#0A4DB5"
@@ -195,11 +189,9 @@ export default function Certifications() {
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
             >
               <div className="relative grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-0 border border-foreground/10 bg-foreground/[0.02] overflow-hidden">
-                {/* Top rule — issuer accent owns the edge */}
                 <div className="absolute top-0 inset-x-0 h-[2px]" style={{ backgroundColor: accent }} aria-hidden="true" />
                 <div className="absolute inset-0 pointer-events-none opacity-[0.015]" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: `24px 24px` }} aria-hidden="true" />
 
-                {/* Badge pane — light, matches the badge's own substrate */}
                 <div className="relative bg-[#F8F9FA] p-6 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-black/10">
                   <div className="relative w-full max-w-[360px] overflow-hidden bg-white border border-black/10" style={{ aspectRatio: `${aspect} / 1` }}>
                     <Image
@@ -217,9 +209,7 @@ export default function Certifications() {
                   </div>
                 </div>
 
-                {/* Detail pane — dark, matches site world */}
                 <div className="relative p-6 sm:p-8 lg:p-10 flex flex-col">
-                  {/* Status */}
                   <div className="flex flex-wrap items-center gap-2 mb-4">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-[0.18em] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                       <span className="w-1.5 h-1.5 bg-emerald-400 animate-pulse" aria-hidden="true" />
@@ -285,7 +275,6 @@ export default function Certifications() {
 })}
       </div>
 
-      {/* Foundations ledger — compact, scannable, non-featured */}
       <div className="max-w-7xl mx-auto mt-8">
         <p className="mb-3 text-[10px] font-mono uppercase tracking-[0.3em] text-foreground/40">
           Foundational Skill Badges · {foundations.length}
