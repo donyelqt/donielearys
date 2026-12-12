@@ -106,8 +106,6 @@ export const BentoGridItem = memo(({ className, title, description, header, icon
         )}
       </div>
 
-      {/* Whole card is the hit target. The anchor is a sibling overlay rather
-          than a wrapper so it never nests inside the card's own content. */}
       {href && (
         <a
           href={href}
