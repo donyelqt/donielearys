@@ -25,8 +25,6 @@ export function BackToTop() {
   const prefersReducedMotion = useReducedMotion()
   const [visible, setVisible] = useState(false)
 
-  /* rAF-throttled; the button is fully removed from the DOM while out of
-     range so it can never be tabbed to or clicked while invisible. */
   useEffect(() => {
     let rafId = 0
     const onScroll = () => {
