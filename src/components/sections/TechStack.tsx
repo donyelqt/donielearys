@@ -73,7 +73,6 @@ function MarqueeRow({ items, direction = 'left' }: { items: typeof techRow1; dir
         className={`flex ${animationClass}`}
         style={{ width: 'max-content', willChange: 'transform', backfaceVisibility: 'hidden' }}
       >
-        {/* Copies after the first are pure loop padding — hidden from assistive tech */}
         {[0, 1, 2, 3].map((copy) => (
           <div key={copy} aria-hidden={copy > 0 || undefined} className="flex">
             {items.map((tech, i) => (
