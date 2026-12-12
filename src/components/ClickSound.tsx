@@ -19,9 +19,6 @@ const listeners = new Set<() => void>()
 let soundEnabled = false
 let soundPreferenceLoaded = false
 
-/* Sound is on for everyone until someone turns it off, so only an explicit
-   "off" disables it. No stored key, a cleared key, or a blocked localStorage
-   all read as on. */
 function readSoundPreference() {
   try {
     return window.localStorage.getItem(SOUND_KEY) !== "off"
@@ -64,7 +61,6 @@ function writeSoundPreference(enabled: boolean) {
   try {
     window.localStorage.setItem(SOUND_KEY, enabled ? "on" : "off")
   } catch {
-    // Private browsing can reject writes. The in-memory value still drives the UI.
   }
   for (const listener of listeners) listener()
 }
@@ -141,10 +137,6 @@ export function ClickSoundProvider({ children }: { children: ReactNode }) {
       playGlassCue("click")
     }
 
-    /* Hover is mouse-only. Touch and pen have no settled hover state, and
-       firing on tap would double every press with a tick. Moving inside one
-       control (icon to label to edge) must stay silent; only a new control
-       earns a cue. */
     const onPointerOver = (event: PointerEvent) => {
       if (!enabledRef.current || event.pointerType !== "mouse") return
       if (event.buttons !== 0) return
