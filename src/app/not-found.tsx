@@ -5,19 +5,6 @@ import { usePathname } from "next/navigation"
 import { motion, useReducedMotion } from "framer-motion"
 import { SectionHeader } from "@/components/SectionHeader"
 
-/**
- * Root not-found page — brutalist design language.
- *
- * Theme: no theme-specific classes. Every color resolves from the semantic
- * token set (--background/--foreground/--crimson), which flips with the
- * `.dark` class on <html>, so light and dark both come out correct by
- * construction — same mechanism the rest of the site uses.
- *
- * Structure: SectionHeader grammar ([ 404 / ERROR ] eyebrow + barcode +
- * macro heading + rule), terminal "route trace" block, macro 404 numeral,
- * action row matching site-wide CTA styling (bg-foreground primary +
- * 1px-border secondary, focus-hard focus frame).
- */
 export default function NotFound() {
   const prefersReducedMotion = useReducedMotion()
   const pathname = usePathname()
@@ -34,7 +21,6 @@ export default function NotFound() {
         <SectionHeader index="404" eyebrow="ERROR" title="Route Not Found" meta="STATUS — ERR 404" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Terminal trace block — Preloader/Contact boot-line language */}
           <motion.div {...fadeUp(0.1)}>
             <div
               className="flex items-center gap-2 mb-3"
@@ -85,7 +71,6 @@ export default function NotFound() {
             </div>
           </motion.div>
 
-          {/* Macro numeral — display-mega, one red accent word pattern */}
           <motion.div {...fadeUp(0.18)} className="lg:justify-self-end lg:text-right">
             <p className="tactical-label mb-4">DEBUG STACK · DEPTH 1</p>
             <p className="display-mega text-foreground" aria-hidden="true">
@@ -97,7 +82,6 @@ export default function NotFound() {
           </motion.div>
         </div>
 
-        {/* Action row — site-wide CTA grammar: bg-foreground primary, 1px-border secondary */}
         <motion.div {...fadeUp(0.26)} className="mt-14 flex flex-col sm:flex-row gap-3">
           <Link
             href="/"
