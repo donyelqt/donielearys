@@ -3,10 +3,6 @@
 import React, { useEffect, useSyncExternalStore } from "react"
 import Preloader from "./Preloader"
 
-/**
- * Always shows the Preloader on every full load / refresh.
- * (Previously once-per-tab via sessionStorage — now disabled per request.)
- */
 const emptySubscribe = () => () => {}
 const getMounted = () => true
 const getMountedServer = () => false
