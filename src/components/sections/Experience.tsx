@@ -177,8 +177,6 @@ const endYear = (date: string) => {
   return n ? parseInt(n[1]) : 9999
 }
 
-/* Reverse-chronological: newest start year first, then newest end year
-   (Present = 9999 sorts to the top within its year). */
 const sortedExperiences = [...experiences].sort((a, b) => {
   const ay = startYear(a.date), by = startYear(b.date)
   if (ay !== by) return by - ay
