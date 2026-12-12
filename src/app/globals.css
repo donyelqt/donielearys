@@ -3,13 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Small-phone step (used by ASCII logo / project marks). Default scale starts at sm. */
   --breakpoint-xs: 26rem;
 
-  /* hsl() wrapper required: --background/--foreground store raw HSL parts,
-     e.g. "240 10% 3.9%". Unwrapped, every utility reading these tokens
-     (text-foreground, bg-background, from-background…) computed an invalid
-     color and silently fell back to black. */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --font-sans: var(--font-geist-sans);
@@ -43,7 +38,6 @@
   :root {
     --terminal-green: #4af626;
     --radius: 0rem;
-    /* Light — original cool-neutral slate system. */
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
@@ -96,17 +90,13 @@
     --grid-major: rgba(255, 255, 255, 0.03);
     --grid-minor: rgba(255, 255, 255, 0.08);
     --crimson: 0 84% 60%;
-    /* Dark-mode accents — white indicator line, black→red cards (consistent with light) */
     --indicator: hsl(var(--foreground));
     --g1: rgb(12 12 12 / 0.55);
     --g2: rgb(0 0 0 / 0.92);
     --g3: rgb(225 0 35 / 0.55);
-    /* CRT scanline wash — faint white lines over the dark substrate (barely-there glow). */
     --scanline: rgba(255, 255, 255, 0.028);
   }
 
-  /* Dark mode: drop the circular vignette so the grid runs full-bleed
-     instead of fading into a center circle. Light mode keeps the mask. */
   .dark .grid-pattern {
     -webkit-mask-image: none !important;
     mask-image: none !important;
@@ -114,8 +104,6 @@
 }
 
 @layer base {
-  /* Absolute rejection of border-radius — every corner is 90deg, mechanically.
-     Forced globally so no stray rounded-* utility leaks soft geometry. */
   *:not(.apple-window):not(.apple-portrait):not(.traffic-light):not(.tour-tooltip) {
     border-radius: 0 !important;
   }
@@ -160,19 +148,14 @@
     @apply bg-background/70 backdrop-blur-md border border-border;
   }
 
-  /* Gradients are prohibited in the brutalist system. Flat solid foreground
-     stands in for the old text-gradient — maximum contrast, zero slop. */
   .text-gradient {
     color: hsl(var(--foreground));
   }
 
-  /* One red word inside an otherwise-black macro heading. The ONLY accent. */
   .text-accent {
     color: hsl(var(--crimson));
   }
 
-  /* Macro-typography — extreme scale + negative tracking per the discipline.
-     clamp() only, no fixed huge sizes that break small viewports. */
   .display-mega {
     font-size: clamp(1.95rem, 7.2vw, 5.7rem);
     line-height: 0.82;
@@ -188,7 +171,6 @@
     text-transform: uppercase;
   }
 
-  /* Micro-typography label — monospace, wide tracking, uppercase. */
   .tactical-label {
     font-family: var(--font-mono);
     font-size: 10px;
@@ -197,8 +179,6 @@
     color: hsl(var(--foreground) / 0.55);
   }
 
-  /* Visible compartmentalization: 1px razor dividers via grid gap on a
-     contrasting parent background (engineering directive #1). */
   .grid-divider {
     display: grid;
     gap: 1px;
@@ -232,7 +212,6 @@
     @apply text-[10px] font-mono uppercase tracking-widest;
   }
 
-  /* Premium Dot Grid - Multi-layered for depth */
   .grid-pattern {
     position: fixed;
     inset: 0;
@@ -278,7 +257,6 @@
     animation: grid-breathe 8s ease-in-out infinite;
   }
 
-  /* Disable expensive infinite animations on mobile to prevent glitching */
   @media (max-width: 768px) {
     .grid-pattern::before {
       animation: none;
@@ -310,9 +288,6 @@
     animation-play-state: paused;
   }
 
-  /* Tour tooltip caret. Tailwind v4 ships animate-caret-bink, not
-     animate-cursor-bink, so the utility silently resolved to nothing and the
-     caret rendered as a static bar while the text typed around it. */
   @keyframes cursor-blink {
     0%, 45% { opacity: 1; }
     50%, 95% { opacity: 0; }
@@ -329,10 +304,6 @@
     transform: translateZ(0);
   }
 
-  /* Hover-lift only on devices that support true hover (desktop with mouse).
-     IMPORTANT: We use a CSS custom property so framer-motion's transform
-     doesn't conflict. The card uses translateY(-4px) via :hover, but only
-     on devices with a real mouse. */
   @media (hover: hover) and (pointer: fine) {
     .card-hover-lift {
       transition: transform 300ms ease-out;
@@ -356,11 +327,7 @@
     tab-size: 4;
   }
 
-  /* ---- TACTICAL TELEMETRY OVERLAYS --------------------------------------- */
 
-  /* CRT scanlines — horizontal electron-beam sweep simulation. Fixed, global,
-      non-interactive. Driven by --scanline (theme-aware) at very low alpha so
-      body copy keeps full contrast; this is texture, never a readability tax. */
   .scanlines {
     position: fixed;
     inset: 0;
@@ -375,8 +342,6 @@
     );
   }
 
-  /* Blueprint crosshair grid — faint + marks intersections, reinforcing the
-     mechanical frame. Sits behind content, above the base grid-pattern. */
   .crosshair-grid {
     position: fixed;
     inset: 0;
@@ -390,8 +355,6 @@
     mask-image: radial-gradient(circle at center, transparent 30%, black 120%);
   }
 
-  /* Corner crop-marks — the four + registration ticks framing the viewport,
-     like a camera viewfinder / print registration target. */
   .crop-marks::before,
   .crop-marks::after {
     content: '';
@@ -415,7 +378,6 @@
     border-right: 1px solid;
   }
 
-  /* Vertical barcode strip — repeating 1px bars, used as a technical asset. */
   .barcode {
     background-image: repeating-linear-gradient(
       to right,
@@ -430,14 +392,12 @@
     );
   }
 
-  /* Crosshair glyph placed at grid intersections. */
   .plus-mark {
     font-family: var(--font-mono);
     color: hsl(var(--foreground) / 0.35);
     line-height: 1;
   }
 
-  /* Hard 1px focus frame for interactive elements — no glow, no radius. */
   .focus-hard {
     outline: none;
   }
@@ -447,12 +407,6 @@
   }
 }
 
-  /* =========================================================================
-     PURE-CSS CRAFTING ANIMATIONS (Certifications)
-     Replaces ~70+ framer-motion `repeat: Infinity` animations with GPU-only
-     CSS keyframes. No JS work per frame, no React re-renders, no IntersectionObserver
-     thrash — eliminates the up/down jitter on adjacent Competitions cards.
-     ========================================================================= */
   @keyframes crafting-fade-1-kf {
     0%, 100% { opacity: 0.3; }
     50% { opacity: 0.6; }
@@ -505,7 +459,6 @@
     animation-duration: 1.5s;
   }
 
-  /* Reduce motion on mobile to be extra safe (devices already weak GPUs) */
   @media (max-width: 768px) {
     .crafting-fade-1,
     .crafting-fade-2,
@@ -520,13 +473,6 @@
     }
   }
 
-  /* =========================================================================
-     REDUCED MOTION
-     Targeted stops for every infinite CSS animation. Static fallbacks keep
-     state legible: marquee rows freeze on their first copy, the crafting
-     progress bars settle full-width, ambient pulses rest at base opacity.
-     Framer-motion entrances are handled per-component via useReducedMotion.
-     ========================================================================= */
   @media (prefers-reduced-motion: reduce) {
     .grid-pattern::before {
       animation: none;
@@ -555,9 +501,6 @@
   }
 
 @layer components {
-  /* Apple-terminal About variant: opt back into rounded geometry despite the
-     global square-corner rule. Placed in components layer (after base) so its
-     !important beats the base-layer !important. */
   .apple-window {
     border-radius: 1rem !important;
   }
@@ -567,10 +510,6 @@
   .apple-portrait {
     border-radius: 9999px !important;
   }
-  /* Hero tour tooltip. Also excluded from the global square-corner rule above:
-     that selector carries higher specificity and is !important, so a plain
-     rounded-* utility here would silently compute to 0 and the bubble would
-     render as a hard slab. */
   .tour-tooltip {
     border-radius: 10px !important;
   }
