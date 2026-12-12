@@ -2,11 +2,6 @@
 
 import { cn } from "@/lib/utils";
 
-/**
- * Reusable brutalist section header.
- * Structural grammar: [ INDEX / EYEBROW ] + barcode strip + macro heading
- * + full-bleed rule. One red accent only. No gradients, no radius.
- */
 export function SectionHeader({
   index,
   title,
