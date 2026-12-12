@@ -50,9 +50,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col selection:bg-foreground selection:text-background scroll-smooth crop-marks">
-        {/* Next 16.2.6: hydration caches the URL fragment into the route cache, and
-            every client hash navigation appends onto it (/#a#b#c). Strip the fragment
-            before hydration reads location.href; restore the target section on load. */}
         <Script id="normalize-hash-fragment" strategy="beforeInteractive">
           {`(function () {
   try {
@@ -85,9 +82,6 @@ export default function RootLayout({
             <ScrollProgress />
             <BackToTop />
             <div className="fixed inset-0 grid-pattern pointer-events-none -z-10" />
-            {/* After .grid-pattern: the grid paints an opaque background and the
-                light has to composite over it, so it must come later in paint
-                order at the same stacking level. */}
             <DotGridLight />
             <Navbar />
             <PreloaderWrapper>
