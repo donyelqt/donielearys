@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { HERO_READY } from "./HeroTour"
 
-/* Boot sequence lines */
 interface BootLine {
   type: "prompt" | "output" | "success" | "warn" | "divider"
   text: string
@@ -26,7 +25,6 @@ const bootSequence: BootLine[] = [
   { type: "prompt", text: "❯ PORTFOLIO_READY" },
 ]
 
-/* ASCII DONIELE block */
 const asciiLogo = `
 ██████╗  ██████╗ ███╗   ██╗██╗███████╗██╗     ███████╗         ██████╗  █████╗  ██████╗  ███████╗
 ██╔══██╗██╔═══██╗████╗  ██║██║██╔════╝██║     ██╔════╝        ██╔════╝ ██╔══██╗ ██╔══██╗ ██╔════╝
@@ -36,14 +34,12 @@ const asciiLogo = `
 ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚═╝╚══════╝╚══════╝╚══════╝         ╚═════╝  ╚════╝  ╚═════╝  ╚══════╝
 `
 
-/* Timing — total runtime kept under ~2.5s; skippable at any moment */
 const LINE_GAP = 150
 const PROGRESS_MS = 2200
 const HOLD_AFTER_BOOT = 500
 const CURTAIN_MS = 0.7
 const CURTAIN_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1]
 
-/* ProgressBar — fills via transform scale, not layout-animating width */
 function ProgressBar({ prefersReducedMotion }: { prefersReducedMotion: boolean | null }) {
   return (
     <div className="w-full h-[2px] bg-foreground/10 relative overflow-hidden">
@@ -61,7 +57,6 @@ function ProgressBar({ prefersReducedMotion }: { prefersReducedMotion: boolean |
   )
 }
 
-/* Preloader */
 export default function Preloader() {
   const [visibleLines, setVisibleLines] = useState<BootLine[]>([])
   const [showLogo, setShowLogo] = useState(false)
@@ -74,14 +69,12 @@ export default function Preloader() {
   const rafRef = useRef<number>(0)
   const skippedRef = useRef(false)
 
-  /* Blinking cursor — stops once the sequence completes */
   useEffect(() => {
     if (done) return
     const id = window.setInterval(() => setShowCursor((p) => !p), 500)
     return () => clearInterval(id)
   }, [done])
 
-  /* Add one boot line */
   const addLine = useCallback((idx: number) => {
     if (idx >= bootSequence.length) {
       setDone(true)
@@ -90,9 +83,6 @@ export default function Preloader() {
     setVisibleLines((prev) => [...prev, bootSequence[idx]])
   }, [])
 
-  /* Kick off staggered boot sequence. All state updates happen inside timer
-     callbacks (never synchronously in the effect body); the reduced-motion
-     path simply collapses every delay to zero. */
   useEffect(() => {
     const reduced = !!prefersReducedMotion
     const tmLogo = window.setTimeout(() => setShowLogo(true), reduced ? 0 : 200)
@@ -115,7 +105,6 @@ export default function Preloader() {
     }
   }, [addLine, prefersReducedMotion])
 
-  /* done -> hold -> exit */
   useEffect(() => {
     if (!done) return
     const hold = prefersReducedMotion ? 100 : HOLD_AFTER_BOOT
@@ -123,7 +112,6 @@ export default function Preloader() {
     return () => window.clearTimeout(t)
   }, [done, prefersReducedMotion])
 
-  /* exit -> wait for curtain anim -> unmount */
   useEffect(() => {
     if (!exit) return
     const ms = prefersReducedMotion ? 0 : (CURTAIN_MS * 1000) + 100
@@ -131,19 +119,12 @@ export default function Preloader() {
     return () => window.clearTimeout(t)
   }, [exit, prefersReducedMotion])
 
-  /* Announce the hero is fully uncovered. The curtain animates for CURTAIN_MS
-     after `hidden` is set, so the tour must not start until the animation has
-     actually finished or the two overlap.
-     The attribute is sticky and the event is one-shot: HeroTour mounts inside
-     Hero, which the Preloader itself gates, so its listener is frequently
-     attached only after this event has already fired. */
   useEffect(() => {
     if (!hidden) return
     document.documentElement.setAttribute(HERO_READY, "")
     document.dispatchEvent(new CustomEvent(HERO_READY))
   }, [hidden])
 
-  /* Skip: any key or pointer press jumps straight to the curtain exit. */
   useEffect(() => {
     const skip = () => {
       if (skippedRef.current || exit) return
@@ -169,13 +150,11 @@ export default function Preloader() {
         {done ? "Portfolio ready" : "Loading portfolio"}
       </span>
 
-      {/* Content layer */}
       <motion.div
         className="absolute inset-0 flex flex-col items-center justify-center bg-background"
         animate={exit ? { opacity: 0, scale: 0.97 } : { opacity: 1, scale: 1 }}
         transition={exit ? { duration: 0.25, ease: "easeIn" } : { duration: 0.6, ease: "easeOut" }}
       >
-        {/* ASCII DONIELE logo */}
         <AnimatePresence>
           {showLogo && (
             <motion.pre
@@ -191,7 +170,6 @@ export default function Preloader() {
           )}
         </AnimatePresence>
 
-        {/* Boot terminal */}
         <div className="w-full max-w-md mx-auto">
           <div className="border border-foreground/10 bg-foreground/[0.02] px-5 py-4">
             <div className="flex items-center gap-2 mb-3 pb-3 border-b border-foreground/5">
@@ -246,7 +224,6 @@ export default function Preloader() {
             </div>
           </div>
 
-          {/* Progress bar */}
           <AnimatePresence>
             {showProgress && (
               <motion.div
@@ -267,7 +244,6 @@ export default function Preloader() {
             )}
           </AnimatePresence>
 
-          {/* Status dot */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: done ? 0.5 : 0.2 }}
@@ -293,7 +269,6 @@ export default function Preloader() {
         </div>
       </motion.div>
 
-      {/* Curtain exit shaders (above content, z-20) */}
       <motion.div
         className="absolute top-0 left-0 right-0 h-1/2 bg-background z-20"
         animate={exit ? { scaleY: 1 } : { scaleY: 0 }}
@@ -315,7 +290,6 @@ export default function Preloader() {
         style={{ transformOrigin: "bottom", willChange: "transform" }}
       />
 
-      {/* Footer tags */}
       <div className="absolute bottom-4 left-6 text-[10px] font-mono text-foreground/15 uppercase tracking-widest select-none z-0">
         DonieleOS v2.6
       </div>
