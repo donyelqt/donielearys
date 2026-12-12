@@ -16,10 +16,6 @@ type CueSpec = {
   }
 }
 
-/*
- * Glass is an inharmonic partial stack plus a noise transient. Harmonic ratios
- * read as a musical beep; these ratios keep the strike metallic and brittle.
- */
 const CUES: Record<GlassCue, CueSpec> = {
   click: {
     base: 1760,
@@ -30,9 +26,6 @@ const CUES: Record<GlassCue, CueSpec> = {
     ],
     noise: { frequency: 5400, q: 2.6, gain: 0.045 },
   },
-  /* Pointer hover: the same glass strike, higher and much quieter. A hover can
-     fire dozens of times while the cursor crosses a nav, so it has to read as
-     a tick, not an event. */
   hover: {
     base: 2489,
     partials: [
@@ -71,8 +64,6 @@ type AudioGraph = {
   noise: AudioBuffer
 }
 
-/* Fast Refresh re-evaluates the module, so keep the graph on globalThis.
-   A second AudioContext per reload burns the browser's small per-page cap. */
 const globalStore = globalThis as typeof globalThis & {
   __donieleGlassAudio?: AudioGraph
 }
@@ -193,9 +184,6 @@ function scheduleCue(graph: AudioGraph, cue: GlassCue): void {
 }
 
 export function playGlassCue(cue: GlassCue): void {
-  /* Hover must never create or resume the context. It is not a user gesture,
-     so a context born here would start suspended and log a warning. Once the
-     sound toggle has produced the on cue, the running context is reused. */
   if (cue === "hover") {
     if (!audio || audio.context.state !== "running") return
     scheduleCue(audio, cue)
