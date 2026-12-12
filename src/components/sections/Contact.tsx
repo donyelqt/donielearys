@@ -31,14 +31,12 @@ export default function Contact() {
       if (timerRef.current) clearTimeout(timerRef.current)
       timerRef.current = setTimeout(() => setCopied(false), 1800)
     } catch {
-      /* silently fall back — mailto still works */
     }
   }, [])
 
   return (
     <section id="contact" className="py-24 md:py-32 px-4">
       <div className="max-w-2xl mx-auto">
-        {/* Terminal session header — matches Preloader/About/Hero language */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -61,7 +59,6 @@ export default function Contact() {
           </span>
         </motion.div>
 
-        {/* Headline — uses site-wide tracking-tighter uppercase pattern */}
         <motion.h2
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +69,6 @@ export default function Contact() {
           Initialize Contact.
         </motion.h2>
 
-        {/* Metadata strip — monospace, terminal-feel, mirrors Preloader/Competitions */}
         <motion.dl
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -100,7 +96,6 @@ export default function Contact() {
           </div>
         </motion.dl>
 
-        {/* Action row — single primary + clipboard secondary, matching Hero button styling */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -128,7 +123,6 @@ export default function Contact() {
           </button>
         </motion.div>
 
-        {/* Profile links — direct to GitHub & LinkedIn, same CTA styling as Hero */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -158,7 +152,6 @@ export default function Contact() {
           </a>
         </motion.div>
 
-        {/* Email fallback link — assistive tech + JS-disabled fallback */}
         <p className="mt-6 text-[9px] font-mono uppercase tracking-[0.2em] text-foreground/25 break-all">
           <span className="text-foreground/40">{'// '}</span>
           {EMAIL}
