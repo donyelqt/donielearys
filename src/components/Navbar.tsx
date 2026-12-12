@@ -12,10 +12,6 @@ import { SoundToggle } from '@/components/ClickSound'
 
 const showCertifications = process.env.NEXT_PUBLIC_CERTIFICATIONS_ENABLED !== 'false'
 
-/* Root-absolute hashes: shared chrome must route home from ANY path
-   (e.g. the 404 page) — a bare '#about' on /missing resolves to
-   /missing#about and re-renders 404, trapping the user. '/#about'
-   navigates home first, then scrolls to the section. */
 const navItems = [
   { name: 'Home', href: '/#' },
   { name: 'About', href: '/#about' },
@@ -35,8 +31,6 @@ const springConfig = {
   mass: 0.5,
 }
 
-/* Shared route-match predicate: exact route hit or a nested path under it
-   (e.g. '/blog/xerj-corpus-hub' matches the Writing item). */
 const matchRouteItem = (path: string) =>
   navItems.find((item) => item.href === path || path.startsWith(`${item.href}/`))
 
@@ -44,9 +38,6 @@ export default function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  /* Lazy init from pathname: route pages (e.g. /blog) should already carry
-     the right aria-current and underline in the SSR markup, just like the
-     scroll-spy measure() resolves them on the client immediately after. */
   const [activeSection, setActiveSection] = useState(() =>
     pathname === '/' ? 'Home' : (matchRouteItem(pathname)?.name ?? 'Home')
   )
@@ -59,9 +50,6 @@ export default function Navbar() {
 
   useEffect(() => setMounted(true), [])
 
-  /* One rAF-throttled scroll listener drives both the backdrop state and
-     active-section detection (previously two unthrottled listeners doing
-     layout reads on every scroll event). */
   useEffect(() => {
     let rafId = 0
 
@@ -70,11 +58,6 @@ export default function Navbar() {
       const scrollY = window.scrollY
       setScrolled(scrollY > 20)
 
-      /* Off the home route there are no home sections to observe — match by
-         pathname instead, so the Writing item stays active on /blog pages
-         and Home never gets a stale underline. Unmatched routes (e.g. the
-         404 page) intentionally fall back to Home, mirroring the state
-         initializer. */
       if (pathname !== '/') {
         const routeMatch = matchRouteItem(pathname)
         setActiveSection(routeMatch?.name ?? 'Home')
@@ -91,8 +74,6 @@ export default function Navbar() {
         .filter(item => item.href !== '/#')
         .map(item => ({
           name: item.name,
-          /* '/#about' → 'about' (root-absolute hashes; see navItems comment).
-             split on '#': '/#' yields '' → filtered out below. */
           el: document.getElementById(item.href.split('#')[1] ?? '')
         }))
         .filter((item): item is { name: string; el: HTMLElement } => item.el !== null)
@@ -137,14 +118,11 @@ export default function Navbar() {
     }
 
     updateIndicator()
-    /* Re-measure once webfonts settle — link widths shift after font swap. */
     document.fonts?.ready.then(updateIndicator)
     window.addEventListener('resize', updateIndicator)
     return () => window.removeEventListener('resize', updateIndicator)
   }, [activeSection])
 
-  /* Mobile menu behavior: focus moves in, Tab cycles inside, Escape closes,
-     body scroll locks, and focus returns to the toggle on close. */
   useEffect(() => {
     if (!mobileMenuOpen) return
 
@@ -197,9 +175,6 @@ export default function Navbar() {
       setTheme(next)
     }
 
-    /* The snapshot cross-fade keeps every layer in sync, including the fixed
-       grid and the cursor canvas. Unsupported browsers and reduced-motion
-       users get the instant swap. */
     if (
       typeof document.startViewTransition !== 'function' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -300,13 +275,10 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* The header has no room for a fourth 44px control on phones.
-                The mobile menu carries the same toggle below sm. */}
             <div className="hidden sm:block">
               <SoundToggle />
             </div>
 
-            {/* Compact resume access below sm — the labeled CTA needs the wider header */}
             <Link
               href="/resume.pdf"
               aria-label="Access resume"
