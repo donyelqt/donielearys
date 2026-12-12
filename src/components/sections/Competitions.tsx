@@ -203,11 +203,6 @@ export default function Competitions() {
     return "bg-[hsl(0_68%_44%)] border-white/30 hover:border-white/50 text-white shadow-[0_0_30px_-8px_rgba(190,30,45,0.35)] hover:shadow-[0_0_40px_-8px_rgba(190,30,45,0.45)] dark:bg-red-900/30 dark:border-red-600/50 dark:hover:border-red-500/70 dark:text-foreground dark:shadow-[0_0_30px_-8px_rgba(220,38,38,0.15)] dark:hover:shadow-[0_0_40px_-8px_rgba(220,38,38,0.25)]"
   }
 
-  /* The open card is a modal surface, not a grid card. The card fill is
-     deliberately thin so the page shows through; at modal size over a dimmed
-     backdrop that same fill leaves body copy fighting the blurred page. Keep
-     the glass material but raise it to 95% density, then restore text contrast
-     on top. */
   const getModalSurface = (comp: CompetitionEntry) => {
     if (!comp.highlight) {
       return "bg-background/95 border-foreground/15 dark:border-white/15"
